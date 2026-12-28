@@ -517,6 +517,18 @@
 /processorParam:TextureFormat=Color
 /build:Card Levels/9.png
 
+#begin Guild Levels/Builders Level 0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Guild Levels/Builders Level 0.png
+
 #begin Guild Levels/Builders Level 1.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -564,6 +576,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Guild Levels/Builders Level 4.png
+
+#begin Guild Levels/Grocers Level 0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Guild Levels/Grocers Level 0.png
 
 #begin Guild Levels/Grocers Level 1.png
 /importer:TextureImporter
@@ -613,6 +637,18 @@
 /processorParam:TextureFormat=Color
 /build:Guild Levels/Grocers Level 4.png
 
+#begin Guild Levels/Innkeepers Level 0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Guild Levels/Innkeepers Level 0.png
+
 #begin Guild Levels/Innkeepers Level 1.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -661,6 +697,18 @@
 /processorParam:TextureFormat=Color
 /build:Guild Levels/Innkeepers Level 4.png
 
+#begin Guild Levels/Metallurgists Level 0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Guild Levels/Metallurgists Level 0.png
+
 #begin Guild Levels/Metallurgists Level 1.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -708,6 +756,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Guild Levels/Metallurgists Level 4.png
+
+#begin Guild Levels/Scribers Level 0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Guild Levels/Scribers Level 0.png
 
 #begin Guild Levels/Scribers Level 1.png
 /importer:TextureImporter

@@ -70,7 +70,7 @@ namespace KuntaHoraCardEditor
             comboBox.Items.Add(new ComboBoxItem("Forced", Resources.ForceBuilding));
 
             comboBox.SelectedIndex = 0;
-            comboBox.DropDownHeight = 210;
+            comboBox.DropDownHeight = 220;
         }
 
         /// <summary>
