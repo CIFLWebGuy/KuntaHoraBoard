@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="KuntaHoraBoard/KuntaHoraBoard.csproj" />
+  <Project Path="KuntaHoraCardEditor/KuntaHoraCardEditor.csproj" Id="43c81926-6754-4c20-9e1d-5986b5fa81fa" />
+  <Project Path="KuntaHoraData/KuntaHoraData.csproj" Id="bd5459c7-8ea2-4d5c-a880-a34ef7d68886" />
+</Solution>
