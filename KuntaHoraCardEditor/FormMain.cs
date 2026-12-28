@@ -32,8 +32,8 @@ namespace KuntaHoraCardEditor
             for (int i = 0; i < 5; i++)
             {
                 comboBoxLumber[i].SelectCommodity(card.Lumber[i]);
-                comboBoxGrocery[i].SelectCommodity(card.Lumber[i]);
-                comboBoxTavern[i].SelectCommodity(card.Lumber[i]);
+                comboBoxGrocery[i].SelectCommodity(card.Groceries[i]);
+                comboBoxTavern[i].SelectCommodity(card.Taverns[i]);
             }
         }
 
@@ -101,7 +101,7 @@ namespace KuntaHoraCardEditor
         private void upDownPopulation_ValueChanged(object sender, EventArgs e)
         {
             SavePopulationCard(prevPopulation);
-            PopulatePopulationCard((int)upDownProduction.Value);
+            PopulatePopulationCard((int)upDownPopulation.Value);
 
             prevPopulation = (int)upDownPopulation.Value;
         }

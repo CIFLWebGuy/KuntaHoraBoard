@@ -41,7 +41,7 @@ namespace KuntaHoraData
                     {
                         while(reader.Read())
                         {
-                            int col = (int)reader["Column"];
+                            int col = (int)reader["ColumnNo"];
 
                             card.Lumber[col].Value = (int)reader["Lumber"];
                             card.Lumber[col].Locked = (bool)reader["LumberLocked"];
@@ -51,9 +51,9 @@ namespace KuntaHoraData
                             card.Groceries[col].Locked = (bool)reader["GroceryLocked"];
                             card.Groceries[col].ForceBuilding = (bool)reader["GroceryForced"];
 
-                            card.Taverns[col].Value = (int)reader["Taverns"];
-                            card.Taverns[col].Locked = (bool)reader["TavernsLocked"];
-                            card.Taverns[col].ForceBuilding = (bool)reader["TavernsForced"];
+                            card.Taverns[col].Value = (int)reader["Tavern"];
+                            card.Taverns[col].Locked = (bool)reader["TavernLocked"];
+                            card.Taverns[col].ForceBuilding = (bool)reader["TavernForced"];
                         }
 
                         reader.Close();
@@ -89,14 +89,14 @@ namespace KuntaHoraData
         {
             bool gotIt;
 
-            using (OleDbConnection conn = new OleDbConnection())
+            using (OleDbConnection conn = GetConnection())
             {
                 using(OleDbCommand command = conn.CreateCommand())
                 {
-                    command.CommandText = "SELECT CardID, Column FROM PopulationCards WHERE CardID = @population AND Column = @column;";
+                    command.CommandText = "SELECT CardID, ColumnNo FROM PopulationCards WHERE CardID = @population AND ColumnNo = @column;";
                     command.CommandType = CommandType.Text;
                     
-                    command.Parameters.AddWithValue("@ppopulation", population);
+                    command.Parameters.AddWithValue("@population", population);
                     command.Parameters.AddWithValue("@column", column);
 
                     conn.Open();
@@ -115,7 +115,7 @@ namespace KuntaHoraData
 
         private static void UpdatePopulationCard(int population, int column, Commodity lumber, Commodity grocery, Commodity tavern)
         {
-            using (OleDbConnection conn = new OleDbConnection())
+            using (OleDbConnection conn = GetConnection())
             {
                 using (OleDbCommand command = conn.CreateCommand())
                 {
@@ -130,7 +130,7 @@ namespace KuntaHoraData
                     sql.AppendLine("Tavern=@tavernValue, ");
                     sql.AppendLine("TavernLocked=@tavernLocked, ");
                     sql.AppendLine("TavernForced=@tavernForced");
-                    sql.AppendLine("WHERE CardID=@population AND Column=@column;");
+                    sql.AppendLine("WHERE CardID=@population AND ColumnNo=@column;");
 
                     command.CommandText = sql.ToString();
                     command.CommandType= CommandType.Text;
@@ -138,12 +138,12 @@ namespace KuntaHoraData
                     command.Parameters.AddWithValue("@lumberValue", lumber.Value);
                     command.Parameters.AddWithValue("@lumberLocked", lumber.Locked);
                     command.Parameters.AddWithValue("@lumberForced", lumber.ForceBuilding);
-                    command.Parameters.AddWithValue("@groceryValue", lumber.Value);
-                    command.Parameters.AddWithValue("@groceryLocked", lumber.Locked);
-                    command.Parameters.AddWithValue("@groceryForced", lumber.ForceBuilding);
-                    command.Parameters.AddWithValue("@tavernValue", lumber.Value);
-                    command.Parameters.AddWithValue("@tavernLocked", lumber.Locked);
-                    command.Parameters.AddWithValue("@tavernForced", lumber.ForceBuilding);
+                    command.Parameters.AddWithValue("@groceryValue", grocery.Value);
+                    command.Parameters.AddWithValue("@groceryLocked", grocery.Locked);
+                    command.Parameters.AddWithValue("@groceryForced", grocery.ForceBuilding);
+                    command.Parameters.AddWithValue("@tavernValue", tavern.Value);
+                    command.Parameters.AddWithValue("@tavernLocked", tavern.Locked);
+                    command.Parameters.AddWithValue("@tavernForced", tavern.ForceBuilding);
                     command.Parameters.AddWithValue("@population", population);
                     command.Parameters.AddWithValue("@column", column);
 
@@ -156,28 +156,28 @@ namespace KuntaHoraData
 
         private static void InsertPopulationCard(int population, int column, Commodity lumber, Commodity grocery, Commodity tavern)
         {
-            using (OleDbConnection conn = new OleDbConnection())
+            using (OleDbConnection conn = GetConnection())
             {
                 using (OleDbCommand command = conn.CreateCommand())
                 {
                     StringBuilder sql = new StringBuilder();
-                    sql.AppendLine("INSERT INTO PopulationCards (CardID, Column, Lumber, LumberLocked, LumberForced, Grocery, GroceryLocked, GroceryForced, Tavern, TavernLocked, TavernForced");
-                    sql.AppendLine("VALUES(@lumberValue, @lumberLocked, @lumberForced, @groceryValue, @groceryLocked, @groceryForced, @tavernValue, @tavernLocked, @tavernForced);");
+                    sql.AppendLine("INSERT INTO PopulationCards (CardID, ColumnNo, Lumber, LumberLocked, LumberForced, Grocery, GroceryLocked, GroceryForced, Tavern, TavernLocked, TavernForced)");
+                    sql.AppendLine("VALUES(@population, @column, @lumberValue, @lumberLocked, @lumberForced, @groceryValue, @groceryLocked, @groceryForced, @tavernValue, @tavernLocked, @tavernForced);");
 
                     command.CommandText = sql.ToString();
                     command.CommandType = CommandType.Text;
 
+                    command.Parameters.AddWithValue("@population", population);
+                    command.Parameters.AddWithValue("@column", column);
                     command.Parameters.AddWithValue("@lumberValue", lumber.Value);
                     command.Parameters.AddWithValue("@lumberLocked", lumber.Locked);
                     command.Parameters.AddWithValue("@lumberForced", lumber.ForceBuilding);
-                    command.Parameters.AddWithValue("@groceryValue", lumber.Value);
-                    command.Parameters.AddWithValue("@groceryLocked", lumber.Locked);
-                    command.Parameters.AddWithValue("@groceryForced", lumber.ForceBuilding);
-                    command.Parameters.AddWithValue("@tavernValue", lumber.Value);
-                    command.Parameters.AddWithValue("@tavernLocked", lumber.Locked);
-                    command.Parameters.AddWithValue("@tavernForced", lumber.ForceBuilding);
-                    command.Parameters.AddWithValue("@population", population);
-                    command.Parameters.AddWithValue("@column", column);
+                    command.Parameters.AddWithValue("@groceryValue", grocery.Value);
+                    command.Parameters.AddWithValue("@groceryLocked", grocery.Locked);
+                    command.Parameters.AddWithValue("@groceryForced", grocery.ForceBuilding);
+                    command.Parameters.AddWithValue("@tavernValue", tavern.Value);
+                    command.Parameters.AddWithValue("@tavernLocked", tavern.Locked);
+                    command.Parameters.AddWithValue("@tavernForced", tavern.ForceBuilding);
 
                     conn.Open();
                     command.ExecuteNonQuery();
@@ -210,7 +210,7 @@ namespace KuntaHoraData
                     {
                         while (reader.Read())
                         {
-                            int col = (int)reader["Column"];
+                            int col = (int)reader["ColumnNo"];
 
                             card.Ore[col].Value = (int)reader["Ore"];
                             card.Ore[col].Locked = (bool)reader["OreLocked"];
@@ -258,11 +258,11 @@ namespace KuntaHoraData
         {
             bool gotIt;
 
-            using (OleDbConnection conn = new OleDbConnection())
+            using (OleDbConnection conn = GetConnection())
             {
                 using (OleDbCommand command = conn.CreateCommand())
                 {
-                    command.CommandText = "SELECT CardID, Column FROM ProductionCards WHERE CardID = @Production AND Column = @column;";
+                    command.CommandText = "SELECT CardID, ColumnNo FROM ProductionCards WHERE CardID = @Production AND ColumnNo = @column;";
                     command.CommandType = CommandType.Text;
 
                     command.Parameters.AddWithValue("@pProduction", Production);
@@ -282,9 +282,9 @@ namespace KuntaHoraData
             return gotIt;
         }
 
-        private static void UpdateProductionCard(int production, int column, Commodity ore, Commodity silver, Commodity tavern)
+        private static void UpdateProductionCard(int production, int column, Commodity ore, Commodity silver, Commodity permits)
         {
-            using (OleDbConnection conn = new OleDbConnection())
+            using (OleDbConnection conn = GetConnection())
             {
                 using (OleDbCommand command = conn.CreateCommand())
                 {
@@ -296,10 +296,10 @@ namespace KuntaHoraData
                     sql.AppendLine("Silver=@silverValue, ");
                     sql.AppendLine("SilverLocked=@silverLocked, ");
                     sql.AppendLine("SilverForced=@silverForced, ");
-                    sql.AppendLine("Tavern=@tavernValue, ");
-                    sql.AppendLine("TavernLocked=@tavernLocked, ");
-                    sql.AppendLine("TavernForced=@tavernForced");
-                    sql.AppendLine("WHERE CardID=@production AND Column=@column;");
+                    sql.AppendLine("permits=@permitsValue, ");
+                    sql.AppendLine("permitsLocked=@permitsLocked, ");
+                    sql.AppendLine("permitsForced=@permitsForced");
+                    sql.AppendLine("WHERE CardID=@production AND ColumnNo=@column;");
 
                     command.CommandText = sql.ToString();
                     command.CommandType = CommandType.Text;
@@ -307,12 +307,12 @@ namespace KuntaHoraData
                     command.Parameters.AddWithValue("@oreValue", ore.Value);
                     command.Parameters.AddWithValue("@oreLocked", ore.Locked);
                     command.Parameters.AddWithValue("@oreForced", ore.ForceBuilding);
-                    command.Parameters.AddWithValue("@silverValue", ore.Value);
-                    command.Parameters.AddWithValue("@silverLocked", ore.Locked);
-                    command.Parameters.AddWithValue("@silverForced", ore.ForceBuilding);
-                    command.Parameters.AddWithValue("@tavernValue", ore.Value);
-                    command.Parameters.AddWithValue("@tavernLocked", ore.Locked);
-                    command.Parameters.AddWithValue("@tavernForced", ore.ForceBuilding);
+                    command.Parameters.AddWithValue("@silverValue", silver.Value);
+                    command.Parameters.AddWithValue("@silverLocked", silver.Locked);
+                    command.Parameters.AddWithValue("@silverForced", silver.ForceBuilding);
+                    command.Parameters.AddWithValue("@permitsValue", permits.Value);
+                    command.Parameters.AddWithValue("@permitsLocked", permits.Locked);
+                    command.Parameters.AddWithValue("@permitsForced", permits.ForceBuilding);
                     command.Parameters.AddWithValue("@production", production);
                     command.Parameters.AddWithValue("@column", column);
 
@@ -323,30 +323,30 @@ namespace KuntaHoraData
             }
         }
 
-        private static void InsertProductionCard(int production, int column, Commodity ore, Commodity silver, Commodity tavern)
+        private static void InsertProductionCard(int production, int column, Commodity ore, Commodity silver, Commodity permits)
         {
-            using (OleDbConnection conn = new OleDbConnection())
+            using (OleDbConnection conn = GetConnection())
             {
                 using (OleDbCommand command = conn.CreateCommand())
                 {
                     StringBuilder sql = new StringBuilder();
-                    sql.AppendLine("INSERT INTO ProductionCards (CardID, Column, Ore, OreLocked, OreForced, Silver, SilverLocked, SilverForced, Tavern, TavernLocked, TavernForced");
-                    sql.AppendLine("VALUES(@oreValue, @oreLocked, @oreForced, @silverValue, @silverLocked, @silverForced, @tavernValue, @tavernLocked, @tavernForced);");
+                    sql.AppendLine("INSERT INTO ProductionCards (CardID, ColumnNo, Ore, OreLocked, OreForced, Silver, SilverLocked, SilverForced, Permits, PermitsLocked, PermitsForced)");
+                    sql.AppendLine("VALUES(@production, @column, @oreValue, @oreLocked, @oreForced, @silverValue, @silverLocked, @silverForced, @permitsValue, @permitsLocked, @permitsForced);");
 
                     command.CommandText = sql.ToString();
                     command.CommandType = CommandType.Text;
 
+                    command.Parameters.AddWithValue("@production", production);
+                    command.Parameters.AddWithValue("@column", column);
                     command.Parameters.AddWithValue("@oreValue", ore.Value);
                     command.Parameters.AddWithValue("@oreLocked", ore.Locked);
                     command.Parameters.AddWithValue("@oreForced", ore.ForceBuilding);
-                    command.Parameters.AddWithValue("@silverValue", ore.Value);
-                    command.Parameters.AddWithValue("@silverLocked", ore.Locked);
-                    command.Parameters.AddWithValue("@silverForced", ore.ForceBuilding);
-                    command.Parameters.AddWithValue("@tavernValue", ore.Value);
-                    command.Parameters.AddWithValue("@tavernLocked", ore.Locked);
-                    command.Parameters.AddWithValue("@tavernForced", ore.ForceBuilding);
-                    command.Parameters.AddWithValue("@production", production);
-                    command.Parameters.AddWithValue("@column", column);
+                    command.Parameters.AddWithValue("@silverValue", silver.Value);
+                    command.Parameters.AddWithValue("@silverLocked", silver.Locked);
+                    command.Parameters.AddWithValue("@silverForced", silver.ForceBuilding);
+                    command.Parameters.AddWithValue("@permitsValue", permits.Value);
+                    command.Parameters.AddWithValue("@permitsLocked", permits.Locked);
+                    command.Parameters.AddWithValue("@permitsForced", permits.ForceBuilding);
 
                     conn.Open();
                     command.ExecuteNonQuery();
