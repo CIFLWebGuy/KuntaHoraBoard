@@ -95,6 +95,7 @@
             tabControl.SelectedIndex = 0;
             tabControl.Size = new Size(520, 311);
             tabControl.TabIndex = 0;
+            tabControl.SelectedIndexChanged += tabControl_SelectedIndexChanged;
             // 
             // tabPage1
             // 
@@ -269,6 +270,7 @@
             upDownPopulation.Name = "upDownPopulation";
             upDownPopulation.Size = new Size(52, 29);
             upDownPopulation.TabIndex = 2;
+            upDownPopulation.ValueChanged += upDownPopulation_ValueChanged;
             // 
             // label1
             // 
@@ -453,6 +455,7 @@
             upDownProduction.Name = "upDownProduction";
             upDownProduction.Size = new Size(52, 29);
             upDownProduction.TabIndex = 23;
+            upDownProduction.ValueChanged += upDownProduction_ValueChanged;
             // 
             // label2
             // 
@@ -464,7 +467,7 @@
             label2.TabIndex = 24;
             label2.Text = "Card:";
             // 
-            // Form1
+            // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -473,8 +476,9 @@
             Controls.Add(tabControl);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            Name = "Form1";
+            Name = "FormMain";
             Text = "Kunta Hora Card Editor";
+            FormClosing += FormMain_FormClosing;
             Load += Form1_Load;
             tabControl.ResumeLayout(false);
             tabPage1.ResumeLayout(false);

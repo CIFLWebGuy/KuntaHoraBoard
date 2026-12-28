@@ -4,71 +4,120 @@ namespace KuntaHoraCardEditor
 {
     public partial class FormMain : Form
     {
+        private CardValueComboBox[] comboBoxLumber;
+        private CardValueComboBox[] comboBoxGrocery;
+        private CardValueComboBox[] comboBoxTavern;
+        private CardValueComboBox[] comboBoxOre;
+        private CardValueComboBox[] comboBoxSilver;
+        private CardValueComboBox[] comboBoxPermit;
+        private int prevPopulation;
+        private int prevProduction;
+
         public FormMain()
         {
             InitializeComponent();
+
+            comboBoxLumber = [comboBoxLumber0, comboBoxLumber1, comboBoxLumber2, comboBoxLumber3, comboBoxLumber4];
+            comboBoxGrocery = [comboBoxGrocery0, comboBoxGrocery1, comboBoxGrocery2, comboBoxGrocery3, comboBoxGrocery4];
+            comboBoxTavern = [comboBoxTavern0, comboBoxTavern1, comboBoxTavern2, comboBoxTavern3, comboBoxTavern4];
+            comboBoxOre = [comboBoxOre0, comboBoxOre1, comboBoxOre2, comboBoxOre3, comboBoxOre4];
+            comboBoxSilver = [comboBoxSilver0, comboBoxSilver1, comboBoxSilver2, comboBoxSilver3, comboBoxSilver4];
+            comboBoxPermit = [comboBoxPermit0, comboBoxPermit1, comboBoxPermit2, comboBoxPermit3, comboBoxPermit4];
         }
 
         private void PopulatePopulationCard(int population)
         {
             PopulationCard card = CardData.GetPopulationCard(population);
 
-            comboBoxLumber0.SelectCommodity(card.Lumber[0]);
-            comboBoxLumber1.SelectCommodity(card.Lumber[1]);
-            comboBoxLumber2.SelectCommodity(card.Lumber[2]);
-            comboBoxLumber3.SelectCommodity(card.Lumber[3]);
-            comboBoxLumber4.SelectCommodity(card.Lumber[4]);
-
-            comboBoxGrocery0.SelectCommodity(card.Groceries[0]);
-            comboBoxGrocery1.SelectCommodity(card.Groceries[1]);
-            comboBoxGrocery2.SelectCommodity(card.Groceries[2]);
-            comboBoxGrocery3.SelectCommodity(card.Groceries[3]);
-            comboBoxGrocery4.SelectCommodity(card.Groceries[4]);
-
-            comboBoxTavern0.SelectCommodity(card.Taverns[0]);
-            comboBoxTavern1.SelectCommodity(card.Taverns[1]);
-            comboBoxTavern2.SelectCommodity(card.Taverns[2]);
-            comboBoxTavern3.SelectCommodity(card.Taverns[3]);
-            comboBoxTavern4.SelectCommodity(card.Taverns[4]);
+            for (int i = 0; i < 5; i++)
+            {
+                comboBoxLumber[i].SelectCommodity(card.Lumber[i]);
+                comboBoxGrocery[i].SelectCommodity(card.Lumber[i]);
+                comboBoxTavern[i].SelectCommodity(card.Lumber[i]);
+            }
         }
 
         private void PopulateProductionCard(int production)
         {
             ProductionCard card = CardData.GetProductionCard(production);
 
-            comboBoxOre0.SelectCommodity(card.Ore[0]);
-            comboBoxOre1.SelectCommodity(card.Ore[1]);
-            comboBoxOre2.SelectCommodity(card.Ore[2]);
-            comboBoxOre3.SelectCommodity(card.Ore[3]);
-            comboBoxOre4.SelectCommodity(card.Ore[4]);
-
-            comboBoxSilver0.SelectCommodity(card.Silver[0]);
-            comboBoxSilver1.SelectCommodity(card.Silver[1]);
-            comboBoxSilver2.SelectCommodity(card.Silver[2]);
-            comboBoxSilver3.SelectCommodity(card.Silver[3]);
-            comboBoxSilver4.SelectCommodity(card.Silver[4]);
-
-            comboBoxPermit0.SelectCommodity(card.Permits[0]);
-            comboBoxPermit1.SelectCommodity(card.Permits[1]);
-            comboBoxPermit2.SelectCommodity(card.Permits[2]);
-            comboBoxPermit3.SelectCommodity(card.Permits[3]);
-            comboBoxPermit4.SelectCommodity(card.Permits[4]);
+            for (int i = 0; i < 5; i++)
+            {
+                comboBoxOre[i].SelectCommodity(card.Ore[i]);
+                comboBoxSilver[i].SelectCommodity(card.Silver[i]);
+                comboBoxPermit[i].SelectCommodity(card.Permits[i]);
+            }
         }
 
         private void SavePopulationCard(int population)
         {
-            
+            PopulationCard card = new PopulationCard();
+
+            for (int i = 0; i < 5; i++)
+            {
+                card.Lumber[i] = comboBoxLumber[i].GetSelectedCommodity();
+                card.Groceries[i] = comboBoxGrocery[i].GetSelectedCommodity();
+                card.Taverns[i] = comboBoxTavern[i].GetSelectedCommodity();
+            }
+
+            CardData.SavePopulationCard(card);
         }
 
         private void SaveProductionCard(int production)
         {
+            ProductionCard card = new ProductionCard();
 
+            for (int i = 0; i < 5; i++)
+            {
+                card.Ore[i] = comboBoxOre[i].GetSelectedCommodity();
+                card.Silver[i] = comboBoxSilver[i].GetSelectedCommodity();
+                card.Permits[i] = comboBoxPermit[i].GetSelectedCommodity();
+            }
+
+            CardData.SaveProductionCard(card);
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
             PopulatePopulationCard(0);
             PopulateProductionCard(0);
+
+            prevPopulation = 0;
+            prevProduction = 0;
+        }
+
+        private void tabControl_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (tabControl.SelectedIndex == 0)
+            {
+                SaveProductionCard((int)upDownProduction.Value);
+            }
+            else
+            {
+                SavePopulationCard((int)upDownPopulation.Value);
+            }
+        }
+
+        private void upDownPopulation_ValueChanged(object sender, EventArgs e)
+        {
+            SavePopulationCard(prevPopulation);
+            PopulatePopulationCard((int)upDownProduction.Value);
+
+            prevPopulation = (int)upDownPopulation.Value;
+        }
+
+        private void upDownProduction_ValueChanged(object sender, EventArgs e)
+        {
+            SaveProductionCard(prevProduction);
+            PopulateProductionCard((int)upDownProduction.Value);
+
+            prevProduction = (int)upDownProduction.Value;
+        }
+
+        private void FormMain_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            SaveProductionCard((int)upDownProduction.Value);
+            SavePopulationCard((int)upDownPopulation.Value);
         }
     }
 }
