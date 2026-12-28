@@ -43,6 +43,7 @@ namespace KuntaHoraData
                         {
                             int col = (int)reader["ColumnNo"];
 
+                            card.TotalPopulation = population;
                             card.Lumber[col].Value = (int)reader["Lumber"];
                             card.Lumber[col].Locked = (bool)reader["LumberLocked"];
                             card.Lumber[col].ForceBuilding = (bool)reader["LumberForced"];
@@ -212,6 +213,7 @@ namespace KuntaHoraData
                         {
                             int col = (int)reader["ColumnNo"];
 
+                            card.TotalProduction = production;
                             card.Ore[col].Value = (int)reader["Ore"];
                             card.Ore[col].Locked = (bool)reader["OreLocked"];
                             card.Ore[col].ForceBuilding = (bool)reader["OreForced"];

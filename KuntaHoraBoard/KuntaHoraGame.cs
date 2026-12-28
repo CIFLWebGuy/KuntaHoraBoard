@@ -32,6 +32,8 @@ namespace KuntaHoraBoard
 
         private IncomeDlog incomeDlog;
 
+        private Rectangle[] guildLevelBounds;
+
         public KuntaHoraGame()
         {
             graphics = new GraphicsDeviceManager(this);
@@ -67,6 +69,14 @@ namespace KuntaHoraBoard
             cardNumbers = new Texture2D[41];
 
             incomeDlog = new IncomeDlog();
+
+            guildLevelBounds = [
+                new Rectangle(256, 589, 100, 27),
+                new Rectangle(256, 780, 100, 27),
+                new Rectangle(256, 971, 100, 27),
+                new Rectangle(1567, 701, 100, 27),
+                new Rectangle(1567, 892, 100, 27)
+            ];
         }
 
         protected override void Initialize()
@@ -154,6 +164,11 @@ namespace KuntaHoraBoard
             spriteBatch.Draw(populationLabel.Image, populationLabel.Bounds, Color.White);
             spriteBatch.Draw(productionLabel.Image, productionLabel.Bounds, Color.White);
 
+            for(int i = 0; i < 5; i++)
+            {
+                spriteBatch.Draw(guildLevelIcons[i, guildLevel[i]], guildLevelBounds[i], Color.White);
+            }
+
             for(int i = 0; i < 6; i++)
             {
                 spriteBatch.Draw(commodityLabel[i].Image, commodityLabel[i].Bounds, Color.White);
@@ -170,7 +185,7 @@ namespace KuntaHoraBoard
 
             if(commodity.Locked)
             {
-                image = lockedNumber[commodity.Value];
+                image = lockedNumber[commodity.Value - 1];
             }
 
             if(commodity.ForceBuilding)
@@ -361,85 +376,92 @@ namespace KuntaHoraBoard
         {
             if(productionCard.TotalProduction != 40)
             {
-                productionCard = CardData.GetProductionCard(productionCard.TotalProduction++);
+                productionCard = CardData.GetProductionCard(productionCard.TotalProduction + 1);
             }
         }
 
         private void ProductionDown_Click(object sender, System.EventArgs e)
         {
-            if (productionCard.TotalProduction != 40)
+            if (productionCard.TotalProduction != 0)
             {
-                productionCard = CardData.GetProductionCard(productionCard.TotalProduction--);
+                productionCard = CardData.GetProductionCard(productionCard.TotalProduction - 1);
             }
         }
 
         private void PopulationUp_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
+            if(populationCard.TotalPopulation != 40)
+            {
+                populationCard = CardData.GetPopulationCard(populationCard.TotalPopulation + 1);
+            }
         }
 
         private void PopulationDown_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
+            if (populationCard.TotalPopulation != 0)
+            {
+                populationCard = CardData.GetPopulationCard(populationCard.TotalPopulation - 1);
+            }
         }
 
         private void PermitsUp_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Scribers] != 4 && !productionCard.Permits[guildLevel[Guilds.Scribers]].Locked)
+                guildLevel[Guilds.Scribers]++;
         }
 
         private void PermitsDown_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Scribers] != 0)
+                guildLevel[Guilds.Scribers]--;
         }
 
         private void SilverDown_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Metallurgists] != 0)
+                guildLevel[Guilds.Metallurgists]--;
         }
 
         private void SilverUp_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Metallurgists] != 4 && !productionCard.Silver[guildLevel[Guilds.Metallurgists]].Locked)
+                guildLevel[Guilds.Metallurgists]++;
         }
 
         private void TavernUp_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Innkeepers] != 4 && !populationCard.Taverns[guildLevel[Guilds.Innkeepers]].Locked)
+                guildLevel[Guilds.Innkeepers]++;
         }
 
         private void TavernDown_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Innkeepers] != 0)
+                guildLevel[Guilds.Innkeepers]--;
         }
 
         private void GrocerDown_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Grocers] != 0)
+                guildLevel[Guilds.Grocers]--;
         }
 
         private void GrocerUp_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Grocers] != 4 && !populationCard.Taverns[guildLevel[Guilds.Grocers]].Locked)
+                guildLevel[Guilds.Grocers]++;
         }
 
         private void BuilderDown_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
-
+            if (guildLevel[Guilds.Builders] != 0)
+                guildLevel[Guilds.Builders]--;
         }
 
         private void BuilderUp_Click(object sender, System.EventArgs e)
         {
-            MessageBox.Show("Test", $"You clicked {((Button)sender).Name}", ["Close"]);
+            if (guildLevel[Guilds.Builders] != 4 && !populationCard.Lumber[guildLevel[Guilds.Builders]].Locked)
+                guildLevel[Guilds.Builders]++;
         }
     }
 }
