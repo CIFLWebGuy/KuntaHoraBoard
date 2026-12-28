@@ -52,6 +52,7 @@ namespace KuntaHoraCardEditor
         private void SavePopulationCard(int population)
         {
             PopulationCard card = new PopulationCard();
+            card.TotalPopulation = population;
 
             for (int i = 0; i < 5; i++)
             {
@@ -66,6 +67,7 @@ namespace KuntaHoraCardEditor
         private void SaveProductionCard(int production)
         {
             ProductionCard card = new ProductionCard();
+            card.TotalProduction = production;
 
             for (int i = 0; i < 5; i++)
             {
