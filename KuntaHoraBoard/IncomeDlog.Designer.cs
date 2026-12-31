@@ -129,7 +129,7 @@
             // 
             // labelLumberPrice
             // 
-            labelLumberPrice.BackColor = System.Drawing.Color.White;
+            labelLumberPrice.BackColor = System.Drawing.Color.BurlyWood;
             labelLumberPrice.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
             labelLumberPrice.Location = new System.Drawing.Point(143, 12);
             labelLumberPrice.Name = "labelLumberPrice";
@@ -182,7 +182,7 @@
             // 
             // labelGroceryPrice
             // 
-            labelGroceryPrice.BackColor = System.Drawing.Color.White;
+            labelGroceryPrice.BackColor = System.Drawing.Color.LightPink;
             labelGroceryPrice.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
             labelGroceryPrice.Location = new System.Drawing.Point(143, 109);
             labelGroceryPrice.Name = "labelGroceryPrice";
@@ -254,7 +254,7 @@
             // 
             // labelTavernPrice
             // 
-            labelTavernPrice.BackColor = System.Drawing.Color.White;
+            labelTavernPrice.BackColor = System.Drawing.Color.SandyBrown;
             labelTavernPrice.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
             labelTavernPrice.Location = new System.Drawing.Point(143, 206);
             labelTavernPrice.Name = "labelTavernPrice";
@@ -326,8 +326,9 @@
             // 
             // labelOrePrice
             // 
-            labelOrePrice.BackColor = System.Drawing.Color.White;
+            labelOrePrice.BackColor = System.Drawing.Color.DimGray;
             labelOrePrice.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            labelOrePrice.ForeColor = System.Drawing.Color.White;
             labelOrePrice.Location = new System.Drawing.Point(143, 303);
             labelOrePrice.Name = "labelOrePrice";
             labelOrePrice.Size = new System.Drawing.Size(49, 43);
@@ -398,7 +399,7 @@
             // 
             // labelSilverPrice
             // 
-            labelSilverPrice.BackColor = System.Drawing.Color.White;
+            labelSilverPrice.BackColor = System.Drawing.Color.Silver;
             labelSilverPrice.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
             labelSilverPrice.Location = new System.Drawing.Point(143, 400);
             labelSilverPrice.Name = "labelSilverPrice";
@@ -470,7 +471,7 @@
             // 
             // labelPermitPrice
             // 
-            labelPermitPrice.BackColor = System.Drawing.Color.White;
+            labelPermitPrice.BackColor = System.Drawing.Color.DarkTurquoise;
             labelPermitPrice.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
             labelPermitPrice.Location = new System.Drawing.Point(143, 497);
             labelPermitPrice.Name = "labelPermitPrice";
@@ -531,7 +532,7 @@
             // 
             // labelTotalIncome
             // 
-            labelTotalIncome.BackColor = System.Drawing.Color.White;
+            labelTotalIncome.BackColor = System.Drawing.Color.Gold;
             labelTotalIncome.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
             labelTotalIncome.Location = new System.Drawing.Point(228, 627);
             labelTotalIncome.Name = "labelTotalIncome";
